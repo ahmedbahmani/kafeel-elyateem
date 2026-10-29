@@ -18,3 +18,5 @@ yarn-error.log
 /.idea
 /.vscode
 /runtime
+Setup*.exe
+installer/*.zip
