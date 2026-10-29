@@ -19,6 +19,7 @@ class NativeAppServiceProvider implements ProvidesPhpIni
             ->height(850)
             ->minWidth(1024)
             ->minHeight(700)
+            ->showDevTools(false)
             ->rememberState();
     }
 
