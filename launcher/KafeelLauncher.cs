@@ -128,7 +128,9 @@ namespace KafeelElyateem
 
             // Check if Electron window or NativePHP is running
             Process[] procs = Process.GetProcessesByName("electron");
-            if (procs.Length > 0 && pollCount >= 4)
+            bool hasWindow = false;
+
+            if (procs.Length > 0)
             {
                 foreach (Process p in procs)
                 {
@@ -136,25 +138,20 @@ namespace KafeelElyateem
                     {
                         ShowWindowAsync(p.MainWindowHandle, 9); // SW_RESTORE
                         SetForegroundWindow(p.MainWindowHandle);
+                        hasWindow = true;
                         break;
                     }
                 }
-
-                // Smooth exit
-                pollTimer.Stop();
-                this.Hide();
-                this.Close();
-                Application.Exit();
-                return;
             }
 
-            // Fallback timeout after 18 seconds
-            if (pollCount >= 18)
+            // Close splash when window is visible or after safety timeout (35s)
+            if (hasWindow || pollCount >= 35)
             {
                 pollTimer.Stop();
                 this.Hide();
                 this.Close();
                 Application.Exit();
+                return;
             }
         }
 
@@ -198,7 +195,7 @@ namespace KafeelElyateem
                 psi.WorkingDirectory = baseDir;
                 psi.CreateNoWindow = true;
                 psi.UseShellExecute = false;
-                psi.WindowStyle = ProcessWindowStyle.Hidden;
+                psi.WindowStyle = ProcessWindowStyle.Normal;
                 psi.EnvironmentVariables["PATH"] = newPath;
 
                 Process.Start(psi);

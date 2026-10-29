@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>جاري تشغيل النظام</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-app-region: drag;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .splash-card {
+            width: 500px;
+            background: #ffffff;
+            border-radius: 14px;
+            border: 2px solid #059669;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            text-align: center;
+        }
+        .header {
+            background: linear-gradient(135deg, #059669, #047857);
+            color: #ffffff;
+            padding: 24px 20px 18px;
+        }
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 10px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        h1 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            letter-spacing: -0.3px;
+        }
+        p.subtitle {
+            font-size: 13px;
+            color: #d1fae5;
+            font-weight: 400;
+        }
+        .content {
+            padding: 24px 30px 20px;
+            background: #fafafa;
+        }
+        .status-text {
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 14px;
+            font-weight: 500;
+        }
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 999px;
+            overflow: hidden;
+            position: relative;
+        }
+        .progress-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 35%;
+            background: #059669;
+            border-radius: 999px;
+            animation: indeterminate 1.6s infinite ease-in-out;
+        }
+        @keyframes indeterminate {
+            0% {
+                left: -35%;
+                width: 35%;
+            }
+            50% {
+                left: 30%;
+                width: 50%;
+            }
+            100% {
+                left: 100%;
+                width: 35%;
+            }
+        }
+        .footer-note {
+            margin-top: 14px;
+            font-size: 11px;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+    <div class="splash-card">
+        <div class="header">
+            <div class="logo-icon">🌿</div>
+            <h1>جمعية كافل اليتيم الخيرية</h1>
+            <p class="subtitle">نظام إدارة الأيتام والمساعدات والمالية — الإصدار المكتبي</p>
+        </div>
+        <div class="content">
+            <div class="status-text">جاري تشغيل النظام وإعداد قاعدة البيانات المحلية...</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar"></div>
+            </div>
+            <div class="footer-note">يعمل بالكامل دون اتصال بالإنترنت (100% Offline)</div>
+        </div>
+    </div>
+</body>
+</html>
