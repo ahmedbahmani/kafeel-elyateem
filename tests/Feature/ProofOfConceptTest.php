@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Models\Family;
 use App\Models\Orphan;
 use App\Services\PdfService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -34,8 +35,20 @@ class ProofOfConceptTest extends TestCase
     public function test_orphan_record_persistence_lifecycle(): void
     {
         // 1. Create and persist record
+        $family = Family::firstOrCreate(
+            ['family_code' => 'FAM-TEST-001'],
+            [
+                'name' => 'عائلة بن علي التجريبية',
+                'state' => 'الجزائر',
+                'city' => 'الجزائر العاصمة',
+                'address' => 'حي الشهداء رقم 15',
+                'status' => 'active',
+            ]
+        );
+
         $refNumber = 'ORPH-POC-' . uniqid();
         $orphan = Orphan::create([
+            'family_id' => $family->id,
             'reference_number' => $refNumber,
             'first_name' => 'يوسف',
             'last_name' => 'بن علي',
@@ -102,7 +115,19 @@ class ProofOfConceptTest extends TestCase
      */
     public function test_offline_arabic_pdf_generation(): void
     {
+        $family = Family::firstOrCreate(
+            ['family_code' => 'FAM-TEST-PDF'],
+            [
+                'name' => 'عائلة قادري',
+                'state' => 'الجزائر',
+                'city' => 'الجزائر العاصمة',
+                'address' => 'حي النصر',
+                'status' => 'active',
+            ]
+        );
+
         $orphan = Orphan::create([
+            'family_id' => $family->id,
             'reference_number' => 'ORPH-PDF-' . uniqid(),
             'first_name' => 'فاطمة الزهراء',
             'last_name' => 'قادري',
