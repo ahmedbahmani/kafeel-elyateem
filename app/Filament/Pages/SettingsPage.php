@@ -244,21 +244,6 @@ class SettingsPage extends Page implements HasForms
                                         ]),
                                     ]),
 
-                                Section::make('إدارة الوثائق والأرشيف')
-                                    ->description('الأرشيف الإلكتروني للوثائق الممسوحة ضوئياً والمستندات')
-                                    ->icon('heroicon-o-folder')
-                                    ->schema([
-                                        Toggle::make('menu_group_documents')
-                                            ->label('تفعيل قسم إدارة الوثائق والأرشيف')
-                                            ->helperText('عند التعطيل، يختفي قسم الأرشيف الإلكتروني من القائمة الجانبية')
-                                            ->live(),
-                                        Grid::make(1)->schema([
-                                            Toggle::make('menu_item_documents')
-                                                ->label('الأرشيف الإلكتروني للوثائق')
-                                                ->disabled(fn (callable $get) => !$get('menu_group_documents')),
-                                        ]),
-                                    ]),
-
                                 Section::make('الأمان والنسخ الاحتياطي')
                                     ->description('سجل الرقابة وحركات المستخدمين، والنسخ الاحتياطي لقاعدة البيانات')
                                     ->icon('heroicon-o-shield-check')

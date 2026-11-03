@@ -115,8 +115,6 @@ class AdminPanelProvider extends PanelProvider
                     ->icon('heroicon-o-user-group'),
                 \Filament\Navigation\NavigationGroup::make('إدارة الكفلاء والكفالات')
                     ->icon('heroicon-o-heart'),
-                \Filament\Navigation\NavigationGroup::make('إدارة الوثائق والأرشيف')
-                    ->icon('heroicon-o-folder'),
                 \Filament\Navigation\NavigationGroup::make('الأمان والنسخ الاحتياطي')
                     ->icon('heroicon-o-shield-check'),
             ])

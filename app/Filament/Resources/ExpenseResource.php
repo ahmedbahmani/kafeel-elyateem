@@ -112,6 +112,29 @@ class ExpenseResource extends Resource
                             ->searchable(),
                     ])->columns(2),
 
+                Forms\Components\Section::make('المستندات الداعمة وسندات الصرف')
+                    ->schema([
+                        Forms\Components\FileUpload::make('attachment_file')
+                            ->label('تحميل الفاتورة أو وصل الدفع (صور، PDF، Word)')
+                            ->disk('local')
+                            ->directory('documents')
+                            ->visibility('private')
+                            ->preserveFilenames()
+                            ->acceptedFileTypes([
+                                'application/pdf',
+                                'application/msword',
+                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                'image/jpeg',
+                                'image/png',
+                                'image/webp',
+                                'image/gif',
+                                'image/bmp',
+                            ])
+                            ->maxSize(25600)
+                            ->dehydrated(false)
+                            ->helperText('يمكنك إرفاق الفاتورة أو الوصل مباشرة هنا عند التسجيل، أو إدارتها من جدول الوثائق المرفقة أسفل الصفحة'),
+                    ]),
+
                 Forms\Components\Section::make('ملاحظات والتدقيق')
                     ->schema([
                         Forms\Components\TextInput::make('cancellation_reason')
@@ -257,6 +280,13 @@ class ExpenseResource extends Resource
                         );
                     }),
             ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            \App\Filament\RelationManagers\DocumentsRelationManager::class,
+        ];
     }
 
     public static function getPages(): array

@@ -116,4 +116,90 @@ class BeneficiaryTest extends TestCase
         $responseOrphans = $this->actingAs($admin)->get('/admin/orphans');
         $responseOrphans->assertStatus(200);
     }
+
+    /**
+     * Test direct document attachments for orphans, families, expenses, sponsors (images, pdfs, word docs).
+     */
+    public function test_direct_document_attachments_with_allowed_types(): void
+    {
+        $family = Family::create([
+            'family_code' => ReferenceNumberService::generateFamilyCode(),
+            'name' => 'عائلة تجريبية للوثائق',
+            'state' => 'الجزائر',
+            'city' => 'الجزائر',
+            'address' => 'عنوان تجريبي',
+            'housing_type' => 'rented',
+            'housing_status' => 'precarious',
+            'financial_situation' => 'poor',
+            'status' => 'active',
+        ]);
+
+        $orphan = Orphan::create([
+            'family_id' => $family->id,
+            'reference_number' => ReferenceNumberService::generateOrphanCode(),
+            'first_name' => 'يونس',
+            'last_name' => 'مختبر',
+            'gender' => 'male',
+            'birth_date' => '2016-01-01',
+            'academic_level' => 'ابتدائي',
+            'status' => 'active',
+        ]);
+
+        // 1. PDF Document
+        $pdfDoc = $orphan->documents()->create([
+            'title' => 'شهادة ميلاد رسمية',
+            'document_type' => 'شهادة_ميلاد',
+            'file_name' => 'birth_cert.pdf',
+            'original_name' => 'birth_cert.pdf',
+            'mime_type' => 'application/pdf',
+            'file_size' => 102400, // 100 KB
+            'storage_path' => 'documents/birth_cert.pdf',
+        ]);
+
+        // 2. Image Document (JPG/PNG)
+        $imgDoc = $orphan->documents()->create([
+            'title' => 'صورة شمسية',
+            'document_type' => 'صورة_شخصية',
+            'file_name' => 'photo.jpg',
+            'original_name' => 'photo.jpg',
+            'mime_type' => 'image/jpeg',
+            'file_size' => 204800, // 200 KB
+            'storage_path' => 'documents/photo.jpg',
+        ]);
+
+        // 3. Word Document (.docx / .doc)
+        $wordDoc = $family->documents()->create([
+            'title' => 'تقرير المساعد الاجتماعي',
+            'document_type' => 'تقرير_اجتماعي',
+            'file_name' => 'social_report.docx',
+            'original_name' => 'social_report.docx',
+            'mime_type' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'file_size' => 51200, // 50 KB
+            'storage_path' => 'documents/social_report.docx',
+        ]);
+
+        $this->assertCount(2, $orphan->documents);
+        $this->assertCount(1, $family->documents);
+        $this->assertEquals('100 كيلوبايت', $pdfDoc->formatted_size);
+        $this->assertEquals('200 كيلوبايت', $imgDoc->formatted_size);
+        $this->assertEquals('50 كيلوبايت', $wordDoc->formatted_size);
+
+        // Verify relation managers are configured on resources
+        $this->assertContains(
+            \App\Filament\RelationManagers\DocumentsRelationManager::class,
+            \App\Filament\Resources\OrphanResource::getRelations()
+        );
+        $this->assertContains(
+            \App\Filament\RelationManagers\DocumentsRelationManager::class,
+            \App\Filament\Resources\FamilyResource::getRelations()
+        );
+        $this->assertContains(
+            \App\Filament\RelationManagers\DocumentsRelationManager::class,
+            \App\Filament\Resources\SponsorResource::getRelations()
+        );
+        $this->assertContains(
+            \App\Filament\RelationManagers\DocumentsRelationManager::class,
+            \App\Filament\Resources\ExpenseResource::getRelations()
+        );
+    }
 }

@@ -105,6 +105,29 @@ class SponsorResource extends Resource
                             ->default('cash'),
                     ])->columns(3),
 
+                Forms\Components\Section::make('المستندات والوثائق المرفقة (اختياري)')
+                    ->schema([
+                        Forms\Components\FileUpload::make('attachment_file')
+                            ->label('تحميل وثيقة الكفيل (بطاقة هوية، عقد، إثبات بنكي، صور، PDF، Word)')
+                            ->disk('local')
+                            ->directory('documents')
+                            ->visibility('private')
+                            ->preserveFilenames()
+                            ->acceptedFileTypes([
+                                'application/pdf',
+                                'application/msword',
+                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                'image/jpeg',
+                                'image/png',
+                                'image/webp',
+                                'image/gif',
+                                'image/bmp',
+                            ])
+                            ->maxSize(25600)
+                            ->dehydrated(false)
+                            ->helperText('يمكنك إرفاق ملف مباشرة هنا عند التسجيل، أو إدارة كافة الوثائق لاحقاً من جدول الوثائق المرفقة أسفل الصفحة'),
+                    ]),
+
                 Forms\Components\Section::make('ملاحظات إضافية')
                     ->schema([
                         Forms\Components\Textarea::make('notes')
@@ -192,6 +215,13 @@ class SponsorResource extends Resource
                     Tables\Actions\DeleteBulkAction::make()->label('حذف المحدد'),
                 ]),
             ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            \App\Filament\RelationManagers\DocumentsRelationManager::class,
+        ];
     }
 
     public static function getPages(): array

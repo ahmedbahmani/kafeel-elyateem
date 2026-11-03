@@ -23,4 +23,25 @@ class CreateExpense extends CreateRecord
 
         return $data;
     }
+
+    protected function afterCreate(): void
+    {
+        $attachment = $this->data['attachment_file'] ?? null;
+        if ($attachment) {
+            $fullPath = storage_path('app/' . $attachment);
+            $fileSize = file_exists($fullPath) ? filesize($fullPath) : 0;
+            $mimeType = file_exists($fullPath) ? (mime_content_type($fullPath) ?: 'application/octet-stream') : 'application/octet-stream';
+
+            $this->record->documents()->create([
+                'title' => 'فاتورة / وصل سند صرف: ' . $this->record->expense_code,
+                'document_type' => 'فاتورة_وصل',
+                'file_name' => basename($attachment),
+                'original_name' => basename($attachment),
+                'mime_type' => $mimeType,
+                'file_size' => $fileSize,
+                'storage_path' => $attachment,
+                'uploaded_by' => Auth::id(),
+            ]);
+        }
+    }
 }

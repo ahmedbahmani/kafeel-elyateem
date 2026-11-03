@@ -56,7 +56,7 @@ class MenuCustomizationTest extends TestCase
         $this->assertTrue(ExpenseCategoryResource::shouldRegisterNavigation());
         $this->assertTrue(ExpenseResource::shouldRegisterNavigation());
         $this->assertTrue(FinancialOverviewPage::shouldRegisterNavigation());
-        $this->assertTrue(DocumentResource::shouldRegisterNavigation());
+        $this->assertFalse(DocumentResource::shouldRegisterNavigation());
         $this->assertTrue(AuditLogResource::shouldRegisterNavigation());
         $this->assertTrue(BackupPage::shouldRegisterNavigation());
         $this->assertTrue(SettingsPage::shouldRegisterNavigation());
@@ -190,7 +190,6 @@ class MenuCustomizationTest extends TestCase
             'إدارة النفقات والمصاريف',
             'إدارة المستفيدين والعائلات',
             'إدارة الكفلاء والكفالات',
-            'إدارة الوثائق والأرشيف',
             'الأمان والنسخ الاحتياطي',
         ];
 

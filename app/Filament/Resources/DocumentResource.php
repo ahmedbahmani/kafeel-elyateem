@@ -36,7 +36,7 @@ class DocumentResource extends Resource
 
     public static function shouldRegisterNavigation(): bool
     {
-        return Setting::isMenuEnabled('documents', 'documents');
+        return false;
     }
 
     public static function form(Form $form): Form
@@ -84,13 +84,22 @@ class DocumentResource extends Resource
                             ->required(),
 
                         Forms\Components\FileUpload::make('storage_path')
-                            ->label('تحميل الملف الممسوح ضوئياً (PDF, JPG, PNG)')
+                            ->label('تحميل الملف الممسوح ضوئياً (PDF, Word, صور)')
                             ->disk('local')
                             ->directory('documents')
                             ->visibility('private')
                             ->preserveFilenames()
-                            ->acceptedFileTypes(['application/pdf', 'image/jpeg', 'image/png'])
-                            ->maxSize(10240) // 10 MB
+                            ->acceptedFileTypes([
+                                'application/pdf',
+                                'application/msword',
+                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                'image/jpeg',
+                                'image/png',
+                                'image/webp',
+                                'image/gif',
+                                'image/bmp',
+                            ])
+                            ->maxSize(25600) // 25 MB
                             ->required()
                             ->afterStateUpdated(function ($state, Forms\Set $set) {
                                 if ($state) {
