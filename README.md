@@ -1,66 +1,203 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# 🌿 نظام كافل اليتيم (Kafeel Elyateem)
 
-## About Laravel
+### المنظومة الشاملة لإدارة جمعيات كفالة الأيتام والعمل الخيري
+**نظام إلكتروني مفتوح المصدر ومستقل يعمل على أجهزة سطح المكتب والمتصفح بدون الحاجة لاتصال بالإنترنت (Offline-First)**
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+[![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
+[![Laravel](https://img.shields.io/badge/Laravel-11.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
+[![Filament](https://img.shields.io/badge/Filament-v3-E4A834?style=for-the-badge&logo=laravel&logoColor=white)](https://filamentphp.com)
+[![Database](https://img.shields.io/badge/Database-SQLite%20WAL-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://sqlite.org)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20Desktop-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ahmedbahmani/kafeel-elyateem)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+> قال رسول الله ﷺ: **«أَنَا وَكَافِلُ الْيَتِيمِ فِي الْجَنَّةِ هَكَذَا»** وَأَشَارَ بِالسَّبَّابَةِ وَالْوُسْطَى، وَفَرَّجَ بَيْنَهُمَا شَيْئًا. *(صحيح البخاري)*
 
-## Learning Laravel
+</div>
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## 📖 حول المشروع
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**كافل اليتيم** هو تطبيق إداري ومالي متكامل ومجاني، صُمم خصيصاً لتلبية احتياجات الجمعيات الخيرية ومكاتب كفالة الأيتام في الجزائر والعالم العربي. يتميز البرنامج بتصميمه الحديث، وسهولة استخدامه، والعمل بشكل **مستقل تماماً دون الحاجة لشبكة إنترنت**، مما يضمن أقصى درجات الخصوصية وحماية بيانات الأيتام والعائلات المعوزة.
 
-## Laravel Sponsors
+تم ضبط النظام بالكامل ليتوافق مع العملة الوطنية الجزائريّة (**الدينار الجزائري - دج**)، وأنظمة الترقيم التسلسلي، والتفقيط التلقائي للمبالغ بالحروف العربية، وإصدار الوثائق الرسمية والوصولات بتنسيق PDF عالي الدقة.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+---
 
-### Premium Partners
+## 🌟 أبرز مميزات النظام
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+### 1. 📊 التقارير والمتابعة العامة
+* **لوحة مؤشرات تفاعلية (Dashboard):** إحصائيات فورية لعدد الأيتام، العائلات، الكفلاء، التبرعات، والمصاريف.
+* **ميزان العمليات والتحليل المالي:** كشف إجمالي المداخيل، والمصاريف، والسيولة الصافية الفعلية المتاحة (Net Funds).
+* **تصفية زمنية مرنة:** فلترة الحسابات المالية بدقة حسب أي فترة زمنية مختارة (من تاريخ / إلى تاريخ).
+* **تفصيل الصناديق:** فصل التبرعات العامة عن الصناديق المقيدة والتبرعات العينية.
 
-## Contributing
+### 2. 🎁 إدارة المداخيل والتبرعات
+* **سجل المتبرعين:** توثيق بيانات المتبرعين الدائمين والمتقطعين ومؤسسات الإحسان.
+* **إدارة التبرعات:** تسجيل التبرعات النقدية، التحويلات البنكية، والصكوك البريدية.
+* **التبرعات العينية:** توثيق المواد العينية (طرود غذائية، ملابس، أجهزة، أدوية) مع تقدير قيمتها المالية.
+* **وصولات قبض رسمية (PDF):** توليد فوري لوصل استلام تبرع مرقم تسلسلياً مع التفقيط الكامل للمبلغ بالحروف العربية ودعاء البركة للمتبرع.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. 📉 إدارة النفقات والمصاريف
+* **أبواب النفقات:** تصنيف المصاريف حسب الأبواب والمشاريع (كفالات مباشرة، سلات غذائية، كسوة العيد، مصاريف إدارية...).
+* **سندات صرف وخروج أموال رسمية (PDF):** إصدار سند صرف رسمي يتضمن توقيعات أمين المال وموافقة رئيس الجمعية.
+* **إرفاق الفواتير والوصولات الأصلية:** إمكانية رفع الفاتورة الممسوحة ضوئياً (صور، PDF، Word) مباشرة عند تسجيل النفقة.
 
-## Code of Conduct
+### 4. 👨‍👩‍👧‍👦 إدارة المستفيدين والعائلات
+* **ملفات الأيتام الشاملة:** الاسم، تاريخ الميلاد، العمر، المستوى الدراسي، المؤسسة التعليمية، الحالة الصحية، مقاسات اللباس والحذاء.
+* **بطاقة تعريف اليتيم (PDF):** بطاقة رسمية للمتابعة الميدانية والطبية تحتوي على كامل بيانات اليتيم.
+* **ملفات العائلات وأولياء الأمور:** دراسة الحالة السكنية (إيجار، ملك، هش)، والمستوى المعيشي، ورقم الضمان الاجتماعي والدخل الشهري.
+* **مرفقات الوثائق المباشرة:** إرفاق شهادات الميلاد، الشهادات المدرسية، الدفاتر العائلية، والتقارير الطبية في ملف كل يتيم وعائلة.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 5. 🤝 إدارة الكفلاء والكفالات
+* **سجل الكفلاء:** بيانات الأفراد والشركات الكافلة مع وسائل الاتصال وعناوينهم.
+* **عقود الكفالة:** إنشاء عقود كفالة تحدد اليتيم المكفول، ومبلغ الالتزام، ودورية الدفع (شهرياً، فصلياً، سداسياً، سنوياً).
+* **طباعة عقد اتفاقية كفالة رسمي (PDF):** عقد جاهز للطباعة والتوثيق بين الجمعية والكفيل.
+* **متابعة اشتراكات ودفعات الكفالة:** تسجيل دفعات الكفيل مع استخراج وصل استلام اشتراك رسمي خاص بالكفالة.
 
-## Security Vulnerabilities
+### 6. 📁 المرفقات والأرشيف الرقمي المباشر
+* **إرفاق الوثائق بسهولة:** تم دمج المرفقات داخل كل قسم (أيتام، عائلات، كفلاء، مصاريف) دون الحاجة لأي رقم تسلسلي أو وسيط.
+* **صيغ الملفات المدعومة:**
+  * **الصور:** `JPG`, `PNG`, `WEBP`, `GIF`, `BMP`
+  * **ملفات PDF:** `PDF` للوثائق والشهادات الرسمية
+  * **مستندات Word:** `DOC`, `DOCX` للتقارير والبحوث الاجتماعية
+* **إجراءات سريعة:** معاينة، تحميل مباشر، وإلغاء بضغطة زر.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 7. 🛡️ الأمان والرقابة والنسخ الاحتياطي
+* **سجل الرقابة والتدقيق (Audit Trail):** تسجيل كل حركة إنشاء، تعديل، أو حذف مع اسم المستخدم، عنوان IP، والتوقيت بدقة.
+* **النسخ الاحتياطي التلقائي بضغطة زر (One-Click Backup):**
+  * تصدير أرشيف مضغوط كامل `ZIP` يضم قاعدة البيانات وجميع الوثائق المرفوعة.
+  * إمكانية استرجاع أي نسخة سابقة عند تبديل الحاسوب أو الطوارئ.
+* **تخصيص القائمة الجانبية:** إمكانية تمكين أو إخفاء أي قسم أو صفحة وفق متطلبات الجمعية لتبسيط واجهة الاستخدام للموظفين والمتطوعين.
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 🖥️ هيكل القائمة الجانبية للنظام
+
+مرتبة منطقياً لتسهيل سير العمل اليومي للجمعية:
+
+| الترتيب | القسم | الوصف والوظيفة |
+| :---: | :--- | :--- |
+| **1** | **التقارير والمتابعة العامة** | لوحة المؤشرات، الميزانية، وميزان العمليات المالي |
+| **2** | **إدارة المداخيل والتبرعات** | سجل المتبرعين، التبرعات النقدية والعينية، ووصولات القبض |
+| **3** | **إدارة النفقات والمصاريف** | تصنيفات النفقات، سندات الصرف، وإرفاق فواتير الشراء |
+| **4** | **إدارة المستفيدين والعائلات** | سجل الأيتام، ملفات العائلات، أولياء الأمور، وبطاقات المتابعة |
+| **5** | **إدارة الكفلاء والكفالات** | ملفات الكفلاء، عقود الكفالة، ووصولات سداد الكفالات |
+| **6** | **الأمان والنسخ الاحتياطي** | إعدادات الجمعية، النسخ الاحتياطي والاسترجاع، وسجل التدقيق |
+
+---
+
+## 🚀 طرق التثبيت والاستخدام
+
+### الطريقة الأولى: لمستخدمي سطح المكتب (Windows - تثبيت فوري بدون خادم)
+
+> [!TIP]
+> **هذه الطريقة هي الأنسب للمكاتب والجمعيات**، حيث لا تحتاج إلى أي معرفة تقنية أو تثبيت أي برامج مسبقة (لا تحتاج PHP ولا Composer).
+
+1. قم بتحميل ملف التثبيت الموحد **`Setup.exe`** من مجلد المشروع أو من صفحة [Releases](https://github.com/ahmedbahmani/kafeel-elyateem/releases).
+2. شغّل ملف `Setup.exe`.
+3. سيقوم البرنامج بفك الحزم المدمجة تلقائياً، وإنشاء أيقونة تشغيل رسمية على سطح المكتب وقائمة ابدأ.
+4. انقر على أيقونة **"كافل اليتيم"** من سطح المكتب، وسيعمل التطبيق مباشرة في نافذة مستقلة وبشكل آمن وسريع.
+
+---
+
+### الطريقة الثانية: للمطورين (Development / Web Server)
+
+إذا كنت ترغب في تشغيل النظام عبر المتصفح محلياً أو رفعه على خادم داخلي (Intranet):
+
+#### المتطلبات الأساسية:
+* **PHP** الإصدار 8.2 أو أحدث مع الامتدادات التالية: (`pdo_sqlite`, `mbstring`, `fileinfo`, `gd`, `zip`, `openssl`).
+* **Composer** لإدارة حزم PHP.
+* **Node.js & NPM** (اختياري لتعديل الواجهات).
+
+#### خطوات التثبيت:
+
+```bash
+# 1. استنساخ المستودع
+git clone https://github.com/ahmedbahmani/kafeel-elyateem.git
+cd kafeel-elyateem
+
+# 2. تثبيت مكتبات الاعتمادية
+composer install --optimize-autoloader --no-dev
+
+# 3. إعداد ملف البيئة
+cp .env.example .env
+php artisan key:generate
+
+# 4. تجهيز قاعدة البيانات وجداول النظام
+touch database/database.sqlite
+php artisan migrate --seed
+
+# 5. تشغيل الخادم المحلي
+php artisan serve
+```
+
+بعد التشغيل، افتح المتصفح وتوجه إلى:
+👉 **`http://127.0.0.1:8000/admin`**
+
+---
+
+## 🔑 حسابات الدخول الافتراضية (بعد التوليد التجريبي)
+
+| الدور الوظيفي | البريد الإلكتروني | كلمة المرور |
+| :--- | :--- | :--- |
+| **مدير النظام (Admin)** | `admin@kafil-elyateem.dz` | `password` |
+| **المساعد الاجتماعي (Social)** | `social@kafil-elyateem.dz` | `password` |
+| **أمين المالية والصندوق (Finance)** | `finance@kafil-elyateem.dz` | `password` |
+
+> [!IMPORTANT]
+> بعد أول تسجيل دخول، يُرجى التوجه إلى قسم **إعدادات الجمعية** في القائمة الجانبية لتحديث اسم الجمعية، الشعار، أرقام الحسابات البنكية/البريدية، وتغيير كلمة مرور المشرف الافتراضية.
+
+---
+
+## 🛠️ البنية التقنية (Technology Stack)
+
+* **Backend Framework:** [Laravel 11](https://laravel.com)
+* **Administration Engine:** [Filament v3](https://filamentphp.com)
+* **Database Engine:** [SQLite 3](https://sqlite.org) بوضعية WAL السريعة
+* **Arabic Typography & RTL:** خطوط متوافقة مع المتصفحات (Cairo, Segoe UI, Tahoma)
+* **PDF Rendering:** Dompdf مدمج مع دعم خط `DejaVu Sans` لمعالجة اللغة العربية بدون تشويه
+* **Desktop Wrapper:** بيئة تشغيل سطح مكتب مدمجة بنظام Windows x64
+
+---
+
+## 🧪 اختبارات الجودة والموثوقية
+
+يحتوي المشروع على طقم اختبارات آلية شامل للتحقق من سلامة العمليات المالية، والترقيم التسلسلي، والمرفقات:
+
+```bash
+php artisan test
+```
+
+جميع الاختبارات تجري بنجاح مع تأكيد 100% لعدم وجود أي تسريب أخطاء.
+
+---
+
+## 🤝 المساهمة والتطوير
+
+المشروع مفتوح المصدر ومتاح لجميع المطورين والمؤسسات الخيرية للمساهمة في تطويره:
+
+1. قم بعمل **Fork** للمستودع.
+2. أنشئ فرعاً جديداً لميزتك (`git checkout -b feature/amazing-feature`).
+3. احفظ التغييرات (`git commit -m 'Add some amazing feature'`).
+4. ادفع الفرع إلى المستودع (`git push origin feature/amazing-feature`).
+5. افتح **Pull Request** للمراجعة والدمج.
+
+---
+
+## 📄 الترخيص (License)
+
+هذا البرنامج مرخص تحت رخصة **[MIT License](LICENSE)** - وهو متاح مجاناً للجميع للاستخدام الخيري أو التعديل أو التطوير لوجه الله تعالى.
+
+---
+
+<div align="center">
+
+**جمعية كافل اليتيم الخيرية**  
+نسأل الله العلي القدير أن يتقبل هذا العمل خالصاً لوجهه الكريم وأن يجعله صدقة جارية لكل من ساهم فيه واستفاد منه.
+
+</div>
