@@ -13,6 +13,7 @@ use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\View\PanelsRenderHook;
 use Filament\Widgets;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -42,6 +43,51 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->sidebarCollapsibleOnDesktop()
             ->breadcrumbs(true)
+            ->renderHook(
+                PanelsRenderHook::HEAD_END,
+                fn (): string => '
+                <style>
+                    /* Arabic RTL typography and alignment fixes */
+                    html[dir="rtl"], body[dir="rtl"] {
+                        direction: rtl !important;
+                        text-align: right !important;
+                    }
+                    [dir="rtl"] .fi-wi-stats-overview-stat {
+                        direction: rtl !important;
+                        text-align: right !important;
+                    }
+                    [dir="rtl"] .fi-wi-stats-overview-stat-value {
+                        direction: rtl !important;
+                        text-align: right !important;
+                        font-variant-numeric: tabular-nums;
+                    }
+                    [dir="rtl"] .fi-wi-stats-overview-stat-description {
+                        direction: rtl !important;
+                        text-align: right !important;
+                    }
+                    [dir="rtl"] .fi-ta-table {
+                        direction: rtl !important;
+                        text-align: right !important;
+                    }
+                    [dir="rtl"] .fi-ta-cell {
+                        direction: rtl !important;
+                        text-align: right !important;
+                    }
+                    [dir="rtl"] .fi-ta-header-cell {
+                        direction: rtl !important;
+                        text-align: right !important;
+                    }
+                    [dir="rtl"] .fi-ta-header-cell-label {
+                        text-align: right !important;
+                        justify-content: flex-start !important;
+                    }
+                    [dir="rtl"] .fi-ta-header-cell-sort-icon {
+                        margin-right: 0.5rem;
+                        margin-left: 0;
+                    }
+                </style>
+                '
+            )
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([

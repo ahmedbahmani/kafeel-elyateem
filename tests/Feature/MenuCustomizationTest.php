@@ -29,11 +29,13 @@ class MenuCustomizationTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        Setting::where('key', 'like', 'menu%')->delete();
         Setting::clearRuntimeCache();
     }
 
     protected function tearDown(): void
     {
+        Setting::where('key', 'like', 'menu%')->delete();
         Setting::clearRuntimeCache();
         parent::tearDown();
     }

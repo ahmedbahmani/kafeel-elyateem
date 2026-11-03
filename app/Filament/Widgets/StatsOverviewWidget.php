@@ -21,22 +21,28 @@ class StatsOverviewWidget extends BaseWidget
         $stats = [];
 
         if (Setting::isMenuEnabled('orphans', 'beneficiaries')) {
-            $stats[] = Stat::make('إجمالي الأيتام المسجلين', Orphan::count())
-                ->description(Orphan::where('is_sponsored', true)->count() . ' مكفول حالياً')
+            $orphanCount = Orphan::count();
+            $sponsoredCount = Orphan::where('is_sponsored', true)->count();
+            $stats[] = Stat::make('إجمالي الأيتام المسجلين', number_format($orphanCount, 0, ',', ' ') . ' يتيم')
+                ->description(number_format($sponsoredCount, 0, ',', ' ') . ' يتيم مكفول حالياً')
                 ->descriptionIcon('heroicon-m-user-group')
                 ->color('primary');
         }
 
         if (Setting::isMenuEnabled('families', 'beneficiaries')) {
-            $stats[] = Stat::make('إجمالي العائلات المستفيدة', Family::count())
-                ->description(Family::where('living_condition', 'very_poor')->count() . ' عائلة بحاجة قصوى')
+            $familyCount = Family::count();
+            $urgentFamilyCount = Family::where('living_condition', 'very_poor')->count();
+            $stats[] = Stat::make('إجمالي العائلات المستفيدة', number_format($familyCount, 0, ',', ' ') . ' عائلة')
+                ->description(number_format($urgentFamilyCount, 0, ',', ' ') . ' عائلة بحاجة قصوى ومستعجلة')
                 ->descriptionIcon('heroicon-m-home')
                 ->color('warning');
         }
 
         if (Setting::isMenuEnabled('sponsors', 'sponsorships')) {
-            $stats[] = Stat::make('الكفلاء النشطين', Sponsor::where('status', 'active')->count())
-                ->description(Sponsorship::where('status', 'active')->count() . ' عقد كفالة ساري')
+            $sponsorCount = Sponsor::where('status', 'active')->count();
+            $activeAgreements = Sponsorship::where('status', 'active')->count();
+            $stats[] = Stat::make('الكفلاء النشطين', number_format($sponsorCount, 0, ',', ' ') . ' كفيل')
+                ->description(number_format($activeAgreements, 0, ',', ' ') . ' عقد كفالة ساري المفعول')
                 ->descriptionIcon('heroicon-m-heart')
                 ->color('success');
         }
