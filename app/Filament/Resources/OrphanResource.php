@@ -226,7 +226,14 @@ class OrphanResource extends Resource
                         'archived' => 'gray',
                         default => 'gray',
                     }),
+
+                Tables\Columns\TextColumn::make('created_at')
+                    ->label('تاريخ التسجيل')
+                    ->dateTime('Y-m-d H:i')
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 Tables\Filters\SelectFilter::make('gender')
                     ->label('الجنس')

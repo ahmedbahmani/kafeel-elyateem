@@ -85,7 +85,14 @@ class ExpenseCategoryResource extends Resource
                 Tables\Columns\IconColumn::make('is_active')
                     ->label('الحالة')
                     ->boolean(),
+
+                Tables\Columns\TextColumn::make('created_at')
+                    ->label('تاريخ الإنشاء')
+                    ->dateTime('Y-m-d H:i')
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->defaultSort('created_at', 'desc')
             ->actions([
                 Tables\Actions\EditAction::make()->label('تعديل'),
             ])

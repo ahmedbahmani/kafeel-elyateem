@@ -24,6 +24,7 @@ class LatestDonationsWidget extends BaseWidget
         return $table
             ->heading('آخر وصولات التبرعات المقبوضة')
             ->query(Donation::latest()->limit(5))
+            ->defaultSort('created_at', 'desc')
             ->columns([
                 Tables\Columns\TextColumn::make('receipt_number')->label('رقم الوصل'),
                 Tables\Columns\TextColumn::make('donor.name')->label('المتبرع')->default('فاعل خير'),

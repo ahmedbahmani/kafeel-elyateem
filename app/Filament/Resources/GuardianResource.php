@@ -159,7 +159,14 @@ class GuardianResource extends Resource
                 Tables\Columns\IconColumn::make('is_primary')
                     ->label('ولي رئيسي')
                     ->boolean(),
+
+                Tables\Columns\TextColumn::make('created_at')
+                    ->label('تاريخ التسجيل')
+                    ->dateTime('Y-m-d H:i')
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->defaultSort('created_at', 'desc')
             ->actions([
                 Tables\Actions\EditAction::make()->label('تعديل'),
             ])

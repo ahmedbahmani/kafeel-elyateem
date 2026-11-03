@@ -171,7 +171,14 @@ class SponsorshipResource extends Resource
                         'paused' => 'warning',
                         default => 'gray',
                     }),
+
+                Tables\Columns\TextColumn::make('created_at')
+                    ->label('تاريخ الإنشاء')
+                    ->dateTime('Y-m-d H:i')
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 Tables\Filters\SelectFilter::make('frequency')
                     ->label('دورية الدفع')

@@ -141,6 +141,7 @@ class DocumentResource extends Resource
                     ->date('Y-m-d H:i')
                     ->sortable(),
             ])
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 Tables\Filters\SelectFilter::make('document_type')
                     ->label('نوع الوثيقة')

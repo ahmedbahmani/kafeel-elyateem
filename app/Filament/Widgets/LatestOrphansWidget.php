@@ -24,6 +24,7 @@ class LatestOrphansWidget extends BaseWidget
         return $table
             ->heading('آخر الأيتام المسجلين في الجمعية')
             ->query(Orphan::latest()->limit(5))
+            ->defaultSort('created_at', 'desc')
             ->columns([
                 Tables\Columns\TextColumn::make('reference_number')->label('الرقم المرجعي'),
                 Tables\Columns\TextColumn::make('full_name')->label('الاسم واللقب'),
