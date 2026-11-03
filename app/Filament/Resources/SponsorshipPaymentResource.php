@@ -139,7 +139,7 @@ class SponsorshipPaymentResource extends Resource
                     ->sortable(),
 
                 Tables\Columns\TextColumn::make('formatted_amount')
-                    ->label('المبلغ المسدد')
+                    ->label('المبلغ المسدد (دج)')
                     ->extraAttributes(['dir' => 'ltr', 'class' => 'montant-ltr'])
                     ->sortable(['amount'])
                     ->weight('bold'),

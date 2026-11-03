@@ -31,26 +31,25 @@ class Currency
     }
 
     /**
-     * Format centimes as Algerian Dinars with thousands separators.
-     * Strict Left-to-Right (LTR) display order: "دج 6 000,00"
-     * Exactly two digits after the comma.
+     * Format centimes as Algerian Dinars without thousand spaces and with 2 decimals.
+     * Example: 600000 -> "6000,00" (or "\u{202A}دج 6000,00\u{202C}" if withSymbol is true).
      */
-    public static function format(int|null $centimes, bool $withSymbol = true): string
+    public static function format(int|null $centimes, bool $withSymbol = false): string
     {
         $dzd = self::toDzd($centimes);
         $isNegative = $dzd < 0;
         $abs = abs($dzd);
-        $formatted = number_format($abs, 2, ',', ' ');
+        // Formatted with no thousands space separator, exactly two decimal places
+        $formatted = number_format($abs, 2, ',', '');
+
+        $sign = $isNegative ? '-' : '';
 
         if (! $withSymbol) {
-            return ($isNegative ? '-' : '') . $formatted;
+            return "{$sign}{$formatted}";
         }
 
         $symbol = 'دج';
-        $sign = $isNegative ? '- ' : '';
 
-        // Unicode Left-to-Right Embedding (\u{202A}) and Pop Directional Formatting (\u{202C})
-        // enforces strict LTR rendering in all RTL contexts, cards, and tables.
         return "\u{202A}{$sign}{$symbol} {$formatted}\u{202C}";
     }
 
@@ -64,7 +63,7 @@ class Currency
         return self::toDzd($centimes);
     }
 
-    public static function formatCentimes(int|null $centimes, bool $withSymbol = true): string
+    public static function formatCentimes(int|null $centimes, bool $withSymbol = false): string
     {
         return self::format($centimes, $withSymbol);
     }

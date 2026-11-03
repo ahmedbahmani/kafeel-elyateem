@@ -204,7 +204,7 @@ class DonationResource extends Resource
                     ->color(fn (string $state) => $state === 'in_kind' ? 'warning' : 'success'),
 
                 Tables\Columns\TextColumn::make('formatted_amount')
-                    ->label('المبلغ / الكمية')
+                    ->label('المبلغ / الكمية (دج)')
                     ->extraAttributes(['dir' => 'ltr', 'class' => 'montant-ltr'])
                     ->weight('bold'),
 

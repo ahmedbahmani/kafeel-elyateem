@@ -153,7 +153,7 @@ class GuardianResource extends Resource
                     ->searchable(),
 
                 Tables\Columns\TextColumn::make('formatted_income')
-                    ->label('الدخل الشهري')
+                    ->label('الدخل الشهري (دج)')
                     ->extraAttributes(['dir' => 'ltr', 'class' => 'montant-ltr']),
 
                 Tables\Columns\IconColumn::make('is_primary')

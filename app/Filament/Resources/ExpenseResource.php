@@ -146,7 +146,7 @@ class ExpenseResource extends Resource
                     ->searchable(),
 
                 Tables\Columns\TextColumn::make('formatted_amount')
-                    ->label('المبلغ')
+                    ->label('المبلغ المصروف (دج)')
                     ->extraAttributes(['dir' => 'ltr', 'class' => 'montant-ltr'])
                     ->sortable(['amount'])
                     ->color('danger')

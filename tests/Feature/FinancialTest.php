@@ -32,8 +32,11 @@ class FinancialTest extends TestCase
         $this->assertEquals(12500.50, $backToDzd);
 
         $formatted = Currency::formatCentimes($centimes);
-        $this->assertStringContainsString('12 500,50', $formatted);
-        $this->assertStringContainsString('دج', $formatted);
+        $this->assertEquals('12500,50', $formatted);
+
+        $withSymbol = Currency::formatCentimes($centimes, true);
+        $this->assertStringContainsString('12500,50', $withSymbol);
+        $this->assertStringContainsString('دج', $withSymbol);
     }
 
     /**
@@ -225,7 +228,7 @@ class FinancialTest extends TestCase
 
         $this->assertEquals(600000, $donation->amount);
         $this->assertEquals(6000.0, $donation->amount_dzd);
-        $this->assertStringContainsString('6 000,00', $donation->formatted_amount);
+        $this->assertStringContainsString('6000,00', $donation->formatted_amount);
 
         // Update amount_dzd
         $donation->update(['amount_dzd' => 8500]);
@@ -250,7 +253,7 @@ class FinancialTest extends TestCase
 
         $this->assertEquals(1500000, $expense->amount);
         $this->assertEquals(15000.0, $expense->amount_dzd);
-        $this->assertStringContainsString('15 000,00', $expense->formatted_amount);
+        $this->assertStringContainsString('15000,00', $expense->formatted_amount);
 
         // 3. SponsorshipPayment created via amount_dzd
         $family = Family::create([
@@ -304,6 +307,6 @@ class FinancialTest extends TestCase
         ]);
         $this->assertEquals(600000, $payment->amount);
         $this->assertEquals(6000.0, $payment->amount_dzd);
-        $this->assertStringContainsString('6 000,00', $payment->formatted_amount);
+        $this->assertStringContainsString('6000,00', $payment->formatted_amount);
     }
 }
