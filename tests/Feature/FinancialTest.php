@@ -200,4 +200,110 @@ class FinancialTest extends TestCase
             $summaryAfter['donations_total']
         );
     }
+
+    /**
+     * Test form amount_dzd input persistence for Donations, Expenses, and Sponsorship Payments.
+     */
+    public function test_form_amount_dzd_persistence_across_financial_models(): void
+    {
+        // 1. Donation created via amount_dzd
+        $donor = Donor::create([
+            'donor_code' => ReferenceNumberService::donorCode(),
+            'name' => 'فاعل خير اختبار المبالغ',
+            'type' => 'individual',
+        ]);
+
+        $donation = Donation::create([
+            'donation_code' => ReferenceNumberService::donationCode(),
+            'receipt_number' => ReferenceNumberService::generateDonationReceiptNumber(),
+            'donor_id' => $donor->id,
+            'donation_type' => 'cash',
+            'amount_dzd' => 6000,
+            'donation_date' => now()->toDateString(),
+            'status' => 'confirmed',
+        ]);
+
+        $this->assertEquals(600000, $donation->amount);
+        $this->assertEquals(6000.0, $donation->amount_dzd);
+        $this->assertStringContainsString('6 000,00', $donation->formatted_amount);
+
+        // Update amount_dzd
+        $donation->update(['amount_dzd' => 8500]);
+        $donation->refresh();
+        $this->assertEquals(850000, $donation->amount);
+        $this->assertEquals(8500.0, $donation->amount_dzd);
+
+        // 2. Expense created via amount_dzd
+        $category = ExpenseCategory::firstOrCreate(
+            ['code' => 'EXP-CAT-TEST'],
+            ['name' => 'باب تجريبي']
+        );
+
+        $expense = Expense::create([
+            'expense_code' => ReferenceNumberService::expenseCode(),
+            'category_id' => $category->id,
+            'payee_name' => 'مستفيد تجريبي',
+            'amount_dzd' => 15000,
+            'expense_date' => now()->toDateString(),
+            'status' => 'confirmed',
+        ]);
+
+        $this->assertEquals(1500000, $expense->amount);
+        $this->assertEquals(15000.0, $expense->amount_dzd);
+        $this->assertStringContainsString('15 000,00', $expense->formatted_amount);
+
+        // 3. SponsorshipPayment created via amount_dzd
+        $family = Family::create([
+            'family_code' => ReferenceNumberService::familyCode(),
+            'name' => 'عائلة اختبار',
+            'address' => 'العاصمة',
+            'monthly_rent_dzd' => 12000,
+            'status' => 'active',
+        ]);
+        $this->assertEquals(1200000, $family->monthly_rent);
+        $this->assertEquals(12000.0, $family->monthly_rent_dzd);
+
+        $orphan = Orphan::create([
+            'reference_number' => ReferenceNumberService::orphanReference(),
+            'family_id' => $family->id,
+            'first_name' => 'سارة',
+            'last_name' => 'اختبار',
+            'gender' => 'female',
+            'birth_date' => '2015-05-10',
+            'status' => 'active',
+        ]);
+
+        $sponsor = Sponsor::create([
+            'sponsor_code' => ReferenceNumberService::sponsorCode(),
+            'name' => 'كفيل تجريبي',
+            'type' => 'individual',
+            'phone' => '0550123456',
+            'status' => 'active',
+        ]);
+
+        $sponsorship = Sponsorship::create([
+            'sponsorship_code' => ReferenceNumberService::sponsorshipCode(),
+            'sponsor_id' => $sponsor->id,
+            'orphan_id' => $orphan->id,
+            'commitment_amount_dzd' => 6000,
+            'frequency' => 'monthly',
+            'start_date' => now()->toDateString(),
+            'status' => 'active',
+        ]);
+        $this->assertEquals(600000, $sponsorship->commitment_amount);
+        $this->assertEquals(6000.0, $sponsorship->commitment_amount_dzd);
+
+        $payment = SponsorshipPayment::create([
+            'payment_code' => ReferenceNumberService::next('PAY', 'sponsorship_payments', 'payment_code'),
+            'sponsorship_id' => $sponsorship->id,
+            'receipt_number' => ReferenceNumberService::sponsorshipReceipt(),
+            'amount_dzd' => 6000,
+            'payment_date' => now()->toDateString(),
+            'payment_method' => 'نقداً',
+            'status' => 'confirmed',
+        ]);
+        $this->assertEquals(600000, $payment->amount);
+        $this->assertEquals(6000.0, $payment->amount_dzd);
+        $this->assertStringContainsString('6 000,00', $payment->formatted_amount);
+    }
 }

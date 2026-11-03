@@ -19,6 +19,7 @@ class Expense extends Model
         'voucher_or_invoice_ref',
         'payee_name',
         'amount',
+        'amount_dzd',
         'payment_method',
         'expense_date',
         'orphan_id',
@@ -28,6 +29,11 @@ class Expense extends Model
         'approved_by',
         'recorded_by',
         'notes',
+    ];
+
+    protected $appends = [
+        'amount_dzd',
+        'formatted_amount',
     ];
 
     protected $casts = [

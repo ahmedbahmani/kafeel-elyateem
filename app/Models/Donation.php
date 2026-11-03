@@ -20,10 +20,12 @@ class Donation extends Model
         'donor_id',
         'donation_type',
         'amount',
+        'amount_dzd',
         'in_kind_description',
         'in_kind_quantity',
         'in_kind_unit',
         'in_kind_estimated_value',
+        'in_kind_estimated_value_dzd',
         'fund_type',
         'purpose_category',
         'donation_date',
@@ -33,6 +35,12 @@ class Donation extends Model
         'cancellation_reason',
         'recorded_by',
         'notes',
+    ];
+
+    protected $appends = [
+        'amount_dzd',
+        'in_kind_estimated_value_dzd',
+        'formatted_amount',
     ];
 
     protected $casts = [

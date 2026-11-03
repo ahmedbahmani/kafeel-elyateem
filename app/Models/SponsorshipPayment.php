@@ -19,12 +19,18 @@ class SponsorshipPayment extends Model
         'receipt_number',
         'payment_date',
         'amount',
+        'amount_dzd',
         'payment_method',
         'transaction_reference',
         'status',
         'cancellation_reason',
         'recorded_by',
         'notes',
+    ];
+
+    protected $appends = [
+        'amount_dzd',
+        'formatted_amount',
     ];
 
     protected $casts = [

@@ -19,11 +19,17 @@ class Sponsorship extends Model
         'sponsor_id',
         'orphan_id',
         'commitment_amount',
+        'commitment_amount_dzd',
         'frequency',
         'start_date',
         'end_date',
         'status',
         'notes',
+    ];
+
+    protected $appends = [
+        'commitment_amount_dzd',
+        'formatted_amount',
     ];
 
     protected $casts = [

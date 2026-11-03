@@ -24,9 +24,15 @@ class Family extends Model
         'phone',
         'housing_type',
         'monthly_rent',
+        'monthly_rent_dzd',
         'living_condition',
         'status',
         'notes',
+    ];
+
+    protected $appends = [
+        'monthly_rent_dzd',
+        'formatted_rent',
     ];
 
     protected $casts = [

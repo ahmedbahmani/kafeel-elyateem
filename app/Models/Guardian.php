@@ -26,8 +26,14 @@ class Guardian extends Model
         'phone_secondary',
         'occupation',
         'monthly_income',
+        'monthly_income_dzd',
         'is_primary',
         'notes',
+    ];
+
+    protected $appends = [
+        'monthly_income_dzd',
+        'formatted_income',
     ];
 
     protected $casts = [
