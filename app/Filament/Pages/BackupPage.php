@@ -19,7 +19,7 @@ class BackupPage extends Page
 
     protected static ?string $navigationGroup = 'الأمان والنسخ الاحتياطي';
 
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 3;
 
     public static function shouldRegisterNavigation(): bool
     {

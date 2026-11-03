@@ -29,7 +29,7 @@ class SettingsPage extends Page implements HasForms
 
     protected static ?string $navigationGroup = 'الأمان والنسخ الاحتياطي';
 
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 2;
 
     protected static string $view = 'filament.pages.settings-page';
 
@@ -97,6 +97,17 @@ class SettingsPage extends Page implements HasForms
                         Tab::make('معلومات الجمعية والطباعة')
                             ->icon('heroicon-o-building-office-2')
                             ->schema([
+                                Placeholder::make('admin_profile_shortcut')
+                                    ->label('حساب المشرف والمسؤول الحالي')
+                                    ->content(new \Illuminate\Support\HtmlString('
+                                        <div style="display:flex; justify-content:space-between; align-items:center; background-color: #ecfdf5; border: 1px solid #a7f3d0; padding: 12px 16px; border-radius: 8px;">
+                                            <span style="color:#065f46; font-size:13px; font-weight:600;">هل ترغب في تغيير صورتك الشخصية (Avatar)، بريدك الإلكتروني أو كلمة المرور؟</span>
+                                            <a href="' . url('/admin/profile') . '" style="background-color:#059669; color:#ffffff; padding:6px 14px; border-radius:6px; font-size:12px; font-weight:bold; text-decoration:none;">
+                                                تعديل الحساب الشخصي وكلمة المرور &larr;
+                                            </a>
+                                        </div>
+                                    ')),
+
                                 Section::make('معلومات الجمعية الرسمية')
                                     ->description('تظهر هذه المعلومات في أعلى التقارير وسندات القبض وبطاقات الأيتام')
                                     ->schema([

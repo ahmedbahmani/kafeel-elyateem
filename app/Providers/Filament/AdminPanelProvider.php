@@ -32,6 +32,19 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->brandName('جمعية كافل اليتيم الخيرية')
             ->login()
+            ->profile(\App\Filament\Pages\Auth\EditProfile::class, isSimple: false)
+            ->userMenuItems([
+                'profile' => \Filament\Navigation\MenuItem::make()
+                    ->label('الملف الشخصي والحساب')
+                    ->icon('heroicon-o-user-circle'),
+            ])
+            ->navigationItems([
+                \Filament\Navigation\NavigationItem::make('الملف الشخصي والحساب')
+                    ->url(fn (): string => filament()->getProfileUrl())
+                    ->icon('heroicon-o-user-circle')
+                    ->group('الأمان والنسخ الاحتياطي')
+                    ->sort(1),
+            ])
             ->font('Segoe UI, Tahoma, Cairo, sans-serif')
             ->colors([
                 'primary' => Color::Emerald,
