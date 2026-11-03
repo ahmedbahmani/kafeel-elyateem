@@ -23,7 +23,7 @@ class GuardianResource extends Resource
 
     protected static ?string $pluralModelLabel = 'سجل أولياء الأمور';
 
-    protected static ?string $navigationGroup = 'شؤون المستفيدين والعائلات';
+    protected static ?string $navigationGroup = 'إدارة المستفيدين والعائلات';
 
     protected static ?int $navigationSort = 2;
 

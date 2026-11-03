@@ -26,7 +26,7 @@ class FamilyResource extends Resource
 
     protected static ?string $pluralModelLabel = 'سجل العائلات';
 
-    protected static ?string $navigationGroup = 'شؤون المستفيدين والعائلات';
+    protected static ?string $navigationGroup = 'إدارة المستفيدين والعائلات';
 
     protected static ?int $navigationSort = 1;
 

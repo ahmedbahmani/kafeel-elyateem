@@ -28,7 +28,7 @@ class OrphanResource extends Resource
 
     protected static ?string $pluralModelLabel = 'قائمة الأيتام';
 
-    protected static ?string $navigationGroup = 'شؤون المستفيدين والعائلات';
+    protected static ?string $navigationGroup = 'إدارة المستفيدين والعائلات';
 
     protected static ?int $navigationSort = 3;
 

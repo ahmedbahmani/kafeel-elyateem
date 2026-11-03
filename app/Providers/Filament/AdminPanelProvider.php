@@ -104,6 +104,22 @@ class AdminPanelProvider extends PanelProvider
                 </style>
                 '
             )
+            ->navigationGroups([
+                \Filament\Navigation\NavigationGroup::make('التقارير والمتابعة العامة')
+                    ->icon('heroicon-o-chart-pie'),
+                \Filament\Navigation\NavigationGroup::make('إدارة المداخيل والتبرعات')
+                    ->icon('heroicon-o-gift'),
+                \Filament\Navigation\NavigationGroup::make('إدارة النفقات والمصاريف')
+                    ->icon('heroicon-o-arrow-trending-down'),
+                \Filament\Navigation\NavigationGroup::make('إدارة المستفيدين والعائلات')
+                    ->icon('heroicon-o-user-group'),
+                \Filament\Navigation\NavigationGroup::make('إدارة الكفلاء والكفالات')
+                    ->icon('heroicon-o-heart'),
+                \Filament\Navigation\NavigationGroup::make('إدارة الوثائق والأرشيف')
+                    ->icon('heroicon-o-folder'),
+                \Filament\Navigation\NavigationGroup::make('الأمان والنسخ الاحتياطي')
+                    ->icon('heroicon-o-shield-check'),
+            ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([

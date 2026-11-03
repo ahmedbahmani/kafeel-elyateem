@@ -151,7 +151,58 @@ class SettingsPage extends Page implements HasForms
                                     ->label('تعليمات تخصيص القائمة الجانبية')
                                     ->content('قم بتفعيل أو تعطيل الأقسام والصفحات التي تحتاجها جمعيتك في القائمة الجانبية. عند إلغاء تفعيل أي قسم، سيتم إخفاؤه بالكامل لتسهيل تجربة العمل اليومية. صفحة الإعدادات تبقى دائماً مفعلة للمسؤول.'),
 
-                                Section::make('شؤون المستفيدين والعائلات')
+                                Section::make('التقارير والمتابعة العامة')
+                                    ->description('الميزانية، التحليل المالي، وميزان العمليات')
+                                    ->icon('heroicon-o-chart-pie')
+                                    ->schema([
+                                        Toggle::make('menu_group_reports')
+                                            ->label('تفعيل قسم التقارير والمتابعة المالية')
+                                            ->helperText('عند التعطيل، يختفي قسم التقارير من القائمة الجانبية')
+                                            ->live(),
+                                        Grid::make(1)->schema([
+                                            Toggle::make('menu_item_financial_overview')
+                                                ->label('الملخص المالي والتحليل')
+                                                ->disabled(fn (callable $get) => !$get('menu_group_reports')),
+                                        ]),
+                                    ]),
+
+                                Section::make('إدارة المداخيل والتبرعات')
+                                    ->description('سجل المتبرعين، التبرعات النقدية والعينية، ووصولات القبض')
+                                    ->icon('heroicon-o-gift')
+                                    ->schema([
+                                        Toggle::make('menu_group_donations')
+                                            ->label('تفعيل قسم إدارة المداخيل والتبرعات بالكامل')
+                                            ->helperText('عند التعطيل، يختفي قسم التبرعات بالكامل من القائمة الجانبية')
+                                            ->live(),
+                                        Grid::make(2)->schema([
+                                            Toggle::make('menu_item_donations')
+                                                ->label('سجل التبرعات والوصولات')
+                                                ->disabled(fn (callable $get) => !$get('menu_group_donations')),
+                                            Toggle::make('menu_item_donors')
+                                                ->label('سجل المتبرعين')
+                                                ->disabled(fn (callable $get) => !$get('menu_group_donations')),
+                                        ]),
+                                    ]),
+
+                                Section::make('إدارة النفقات والمصاريف')
+                                    ->description('تسجيل سندات الصرف، أبواب النفقات، ومصاريف الأنشطة')
+                                    ->icon('heroicon-o-arrow-trending-down')
+                                    ->schema([
+                                        Toggle::make('menu_group_expenses')
+                                            ->label('تفعيل قسم إدارة النفقات والمصاريف بالكامل')
+                                            ->helperText('عند التعطيل، يختفي قسم المصاريف بالكامل من القائمة الجانبية')
+                                            ->live(),
+                                        Grid::make(2)->schema([
+                                            Toggle::make('menu_item_expenses')
+                                                ->label('سجل المصاريف والنفقات')
+                                                ->disabled(fn (callable $get) => !$get('menu_group_expenses')),
+                                            Toggle::make('menu_item_expense_categories')
+                                                ->label('أبواب وتصنيفات المصاريف')
+                                                ->disabled(fn (callable $get) => !$get('menu_group_expenses')),
+                                        ]),
+                                    ]),
+
+                                Section::make('إدارة المستفيدين والعائلات')
                                     ->description('إدارة ملفات الأيتام، بطاقات المستفيدين، وأولياء الأمور')
                                     ->icon('heroicon-o-user-group')
                                     ->schema([
@@ -193,57 +244,6 @@ class SettingsPage extends Page implements HasForms
                                         ]),
                                     ]),
 
-                                Section::make('إدارة المداخيل والتبرعات')
-                                    ->description('سجل المتبرعين، التبرعات النقدية والعينية، ووصولات القبض')
-                                    ->icon('heroicon-o-gift')
-                                    ->schema([
-                                        Toggle::make('menu_group_donations')
-                                            ->label('تفعيل قسم إدارة المداخيل والتبرعات بالكامل')
-                                            ->helperText('عند التعطيل، يختفي قسم التبرعات بالكامل من القائمة الجانبية')
-                                            ->live(),
-                                        Grid::make(2)->schema([
-                                            Toggle::make('menu_item_donations')
-                                                ->label('سجل التبرعات والوصولات')
-                                                ->disabled(fn (callable $get) => !$get('menu_group_donations')),
-                                            Toggle::make('menu_item_donors')
-                                                ->label('سجل المتبرعين')
-                                                ->disabled(fn (callable $get) => !$get('menu_group_donations')),
-                                        ]),
-                                    ]),
-
-                                Section::make('إدارة النفقات والمصاريف')
-                                    ->description('تسجيل سندات الصرف، أبواب النفقات، ومصاريف الأنشطة')
-                                    ->icon('heroicon-o-arrow-trending-down')
-                                    ->schema([
-                                        Toggle::make('menu_group_expenses')
-                                            ->label('تفعيل قسم إدارة النفقات والمصاريف بالكامل')
-                                            ->helperText('عند التعطيل، يختفي قسم المصاريف بالكامل من القائمة الجانبية')
-                                            ->live(),
-                                        Grid::make(2)->schema([
-                                            Toggle::make('menu_item_expenses')
-                                                ->label('سجل المصاريف والنفقات')
-                                                ->disabled(fn (callable $get) => !$get('menu_group_expenses')),
-                                            Toggle::make('menu_item_expense_categories')
-                                                ->label('أبواب وتصنيفات المصاريف')
-                                                ->disabled(fn (callable $get) => !$get('menu_group_expenses')),
-                                        ]),
-                                    ]),
-
-                                Section::make('التقارير والمتابعة العامة')
-                                    ->description('الميزانية، التحليل المالي، وميزان العمليات')
-                                    ->icon('heroicon-o-chart-pie')
-                                    ->schema([
-                                        Toggle::make('menu_group_reports')
-                                            ->label('تفعيل قسم التقارير والمتابعة المالية')
-                                            ->helperText('عند التعطيل، يختفي قسم التقارير من القائمة الجانبية')
-                                            ->live(),
-                                        Grid::make(1)->schema([
-                                            Toggle::make('menu_item_financial_overview')
-                                                ->label('الملخص المالي والتحليل')
-                                                ->disabled(fn (callable $get) => !$get('menu_group_reports')),
-                                        ]),
-                                    ]),
-
                                 Section::make('إدارة الوثائق والأرشيف')
                                     ->description('الأرشيف الإلكتروني للوثائق الممسوحة ضوئياً والمستندات')
                                     ->icon('heroicon-o-folder')
@@ -259,7 +259,7 @@ class SettingsPage extends Page implements HasForms
                                         ]),
                                     ]),
 
-                                Section::make('الأمان والرقابة')
+                                Section::make('الأمان والنسخ الاحتياطي')
                                     ->description('سجل الرقابة وحركات المستخدمين، والنسخ الاحتياطي لقاعدة البيانات')
                                     ->icon('heroicon-o-shield-check')
                                     ->schema([

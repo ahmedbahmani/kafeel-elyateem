@@ -170,4 +170,30 @@ class MenuCustomizationTest extends TestCase
         Setting::set('menu_item_guardians', true, 'menu');
         Setting::clearRuntimeCache();
     }
+
+    /**
+     * Test navigation groups order matches user request.
+     */
+    public function test_navigation_groups_are_ordered_correctly(): void
+    {
+        $panel = \Filament\Facades\Filament::getPanel('admin');
+        $rawGroups = $panel->getNavigationGroups();
+
+        $groupLabels = array_map(
+            fn ($group) => $group instanceof \Filament\Navigation\NavigationGroup ? $group->getLabel() : $group,
+            $rawGroups
+        );
+
+        $expectedOrder = [
+            'التقارير والمتابعة العامة',
+            'إدارة المداخيل والتبرعات',
+            'إدارة النفقات والمصاريف',
+            'إدارة المستفيدين والعائلات',
+            'إدارة الكفلاء والكفالات',
+            'إدارة الوثائق والأرشيف',
+            'الأمان والنسخ الاحتياطي',
+        ];
+
+        $this->assertEquals($expectedOrder, $groupLabels);
+    }
 }
