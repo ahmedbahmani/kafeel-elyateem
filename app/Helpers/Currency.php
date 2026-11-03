@@ -32,14 +32,26 @@ class Currency
 
     /**
      * Format centimes as Algerian Dinars with thousands separators.
-     * Example: 1500000 -> "15 000,00 د.ج"
+     * Strict Left-to-Right (LTR) display order: "دج 6 000,00"
+     * Exactly two digits after the comma.
      */
     public static function format(int|null $centimes, bool $withSymbol = true): string
     {
         $dzd = self::toDzd($centimes);
-        $formatted = number_format($dzd, 2, ',', ' ');
+        $isNegative = $dzd < 0;
+        $abs = abs($dzd);
+        $formatted = number_format($abs, 2, ',', ' ');
 
-        return $withSymbol ? "{$formatted} د.ج" : $formatted;
+        if (! $withSymbol) {
+            return ($isNegative ? '-' : '') . $formatted;
+        }
+
+        $symbol = 'دج';
+        $sign = $isNegative ? '- ' : '';
+
+        // Unicode Left-to-Right Embedding (\u{202A}) and Pop Directional Formatting (\u{202C})
+        // enforces strict LTR rendering in all RTL contexts, cards, and tables.
+        return "\u{202A}{$sign}{$symbol} {$formatted}\u{202C}";
     }
 
     public static function dzdToCentimes(float|int|string|null $dzd): int

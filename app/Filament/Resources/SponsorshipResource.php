@@ -79,7 +79,7 @@ class SponsorshipResource extends Resource
                 Forms\Components\Section::make('الالتزام المالي والمدة')
                     ->schema([
                         Forms\Components\TextInput::make('commitment_amount_dzd')
-                            ->label('المبلغ الملتزم به دورياً (د.ج)')
+                            ->label('المبلغ الملتزم به دورياً (دج)')
                             ->numeric()
                             ->required()
                             ->default(5000),
@@ -136,6 +136,7 @@ class SponsorshipResource extends Resource
 
                 Tables\Columns\TextColumn::make('formatted_amount')
                     ->label('المبلغ الدوري')
+                    ->extraAttributes(['dir' => 'ltr', 'class' => 'montant-ltr'])
                     ->sortable(['commitment_amount']),
 
                 Tables\Columns\TextColumn::make('frequency')
@@ -213,7 +214,7 @@ class SponsorshipResource extends Resource
                                     على التكفل باليتيم: <strong>{$orphanName}</strong> برقم مرجعي: <strong>{$record->orphan->reference_number}</strong>.
                                 </p>
                                 <table style='width: 100%; border-collapse: collapse; margin-top: 15px;' border='1' cellpadding='8'>
-                                    <tr><th style='background-color: #f9fafb; text-align: right; width: 35%;'>مبلغ الالتزام الدوري</th><td><strong>{$record->formatted_amount}</strong></td></tr>
+                                    <tr><th style='background-color: #f9fafb; text-align: right; width: 35%;'>مبلغ الالتزام الدوري</th><td><span dir='ltr'><strong>{$record->formatted_amount}</strong></span></td></tr>
                                     <tr><th style='background-color: #f9fafb; text-align: right;'>دورية السداد</th><td>{$record->frequency}</td></tr>
                                     <tr><th style='background-color: #f9fafb; text-align: right;'>تاريخ سريان الكفالة</th><td>{$record->start_date->format('Y-m-d')}</td></tr>
                                     <tr><th style='background-color: #f9fafb; text-align: right;'>تاريخ الانتهاء</th><td>" . ($record->end_date ? $record->end_date->format('Y-m-d') : 'مفتوحة / مستمرة') . "</td></tr>

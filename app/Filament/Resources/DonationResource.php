@@ -129,7 +129,7 @@ class DonationResource extends Resource
                     ->visible(fn (Forms\Get $get) => $get('donation_type') !== 'in_kind')
                     ->schema([
                         Forms\Components\TextInput::make('amount_dzd')
-                            ->label('المبلغ المستلم (د.ج)')
+                            ->label('المبلغ المستلم (دج)')
                             ->numeric()
                             ->required(fn (Forms\Get $get) => $get('donation_type') !== 'in_kind')
                             ->default(2000),
@@ -205,6 +205,7 @@ class DonationResource extends Resource
 
                 Tables\Columns\TextColumn::make('formatted_amount')
                     ->label('المبلغ / الكمية')
+                    ->extraAttributes(['dir' => 'ltr', 'class' => 'montant-ltr'])
                     ->weight('bold'),
 
                 Tables\Columns\TextColumn::make('purpose_category')
@@ -273,8 +274,8 @@ class DonationResource extends Resource
                         $service = new PdfService();
                         $donorName = $record->donor ? $record->donor->name : 'فاعل خير';
                         $amountRow = $record->donation_type === 'in_kind'
-                            ? "<tr><th style='background-color: #f9fafb; text-align: right;'>المواد المتبرع بها</th><td><strong>{$record->in_kind_description}</strong> (الكمية: {$record->in_kind_quantity} {$record->in_kind_unit}) - القيمة المقدرة: " . Currency::format($record->in_kind_estimated_value) . "</td></tr>"
-                            : "<tr><th style='background-color: #f9fafb; text-align: right;'>المبلغ بالأرقام</th><td><span style='font-size:16px; color:#047857;'><strong>" . Currency::format($record->amount) . "</strong></span></td></tr>
+                            ? "<tr><th style='background-color: #f9fafb; text-align: right;'>المواد المتبرع بها</th><td><strong>{$record->in_kind_description}</strong> (الكمية: {$record->in_kind_quantity} {$record->in_kind_unit}) - القيمة المقدرة: <span dir='ltr'>" . Currency::format($record->in_kind_estimated_value) . "</span></td></tr>"
+                            : "<tr><th style='background-color: #f9fafb; text-align: right;'>المبلغ بالأرقام</th><td><span style='font-size:16px; color:#047857;' dir='ltr'><strong>" . Currency::format($record->amount) . "</strong></span></td></tr>
                                <tr><th style='background-color: #f9fafb; text-align: right;'>المبلغ بالحروف</th><td><strong>" . Currency::tafqeet($record->amount) . "</strong></td></tr>";
 
                         $html = "

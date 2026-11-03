@@ -113,7 +113,7 @@ class GuardianResource extends Resource
                             ->placeholder('ماكثة بالبيت، عامل يومي، متقاعد...'),
 
                         Forms\Components\TextInput::make('monthly_income_dzd')
-                            ->label('الدخل الشهري التقريبي (د.ج)')
+                            ->label('الدخل الشهري التقريبي (دج)')
                             ->numeric()
                             ->default(0),
 
@@ -153,7 +153,8 @@ class GuardianResource extends Resource
                     ->searchable(),
 
                 Tables\Columns\TextColumn::make('formatted_income')
-                    ->label('الدخل الشهري'),
+                    ->label('الدخل الشهري')
+                    ->extraAttributes(['dir' => 'ltr', 'class' => 'montant-ltr']),
 
                 Tables\Columns\IconColumn::make('is_primary')
                     ->label('ولي رئيسي')

@@ -67,7 +67,7 @@ class ExpenseResource extends Resource
                             ->placeholder('إن وُجد'),
 
                         Forms\Components\TextInput::make('amount_dzd')
-                            ->label('المبلغ المصروف (د.ج)')
+                            ->label('المبلغ المصروف (دج)')
                             ->numeric()
                             ->required()
                             ->default(1000),
@@ -147,6 +147,7 @@ class ExpenseResource extends Resource
 
                 Tables\Columns\TextColumn::make('formatted_amount')
                     ->label('المبلغ')
+                    ->extraAttributes(['dir' => 'ltr', 'class' => 'montant-ltr'])
                     ->sortable(['amount'])
                     ->color('danger')
                     ->weight('bold'),
@@ -222,7 +223,7 @@ class ExpenseResource extends Resource
                                 <table style='width: 100%; border-collapse: collapse; margin-top: 15px;' border='1' cellpadding='8'>
                                     <tr><th style='background-color: #f9fafb; text-align: right; width: 30%;'>المصروف له (المستفيد)</th><td><strong>{$record->payee_name}</strong></td></tr>
                                     <tr><th style='background-color: #f9fafb; text-align: right;'>باب وحساب النفقة</th><td><strong>{$categoryName}</strong></td></tr>
-                                    <tr><th style='background-color: #f9fafb; text-align: right;'>المبلغ بالأرقام</th><td><span style='font-size:16px; color:#dc2626;'><strong>{$record->formatted_amount}</strong></span></td></tr>
+                                    <tr><th style='background-color: #f9fafb; text-align: right;'>المبلغ بالأرقام</th><td><span style='font-size:16px; color:#dc2626;' dir='ltr'><strong>{$record->formatted_amount}</strong></span></td></tr>
                                     <tr><th style='background-color: #f9fafb; text-align: right;'>المبلغ بالحروف</th><td><strong>{$tafqeet}</strong></td></tr>
                                     <tr><th style='background-color: #f9fafb; text-align: right;'>طريقة الصرف</th><td>{$record->payment_method} " . ($record->voucher_or_invoice_ref ? "(فاتورة/وصل: {$record->voucher_or_invoice_ref})" : '') . "</td></tr>
                                     <tr><th style='background-color: #f9fafb; text-align: right;'>البيان والملاحظات</th><td>{$record->notes}</td></tr>

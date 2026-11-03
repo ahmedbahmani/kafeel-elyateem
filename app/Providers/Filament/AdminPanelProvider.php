@@ -57,9 +57,25 @@ class AdminPanelProvider extends PanelProvider
                         text-align: right !important;
                     }
                     [dir="rtl"] .fi-wi-stats-overview-stat-value {
-                        direction: rtl !important;
+                        direction: ltr !important;
+                        unicode-bidi: isolate !important;
                         text-align: right !important;
                         font-variant-numeric: tabular-nums;
+                    }
+                    /* Ensure amounts and monetary stats display strictly Left-to-Right (LTR) */
+                    .montant-ltr,
+                    [dir="ltr"],
+                    .currency-ltr,
+                    .fi-ta-cell .montant-ltr,
+                    .fi-ta-cell[data-col*="amount"] .fi-ta-text-item,
+                    .fi-ta-cell[data-col*="income"] .fi-ta-text-item,
+                    .fi-ta-cell[data-col*="price"] .fi-ta-text-item,
+                    .fi-ta-cell[data-col*="rent"] .fi-ta-text-item {
+                        direction: ltr !important;
+                        unicode-bidi: isolate !important;
+                        display: inline-block;
+                        text-align: right;
+                        white-space: nowrap;
                     }
                     [dir="rtl"] .fi-wi-stats-overview-stat-description {
                         direction: rtl !important;

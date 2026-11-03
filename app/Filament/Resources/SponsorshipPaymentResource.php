@@ -70,7 +70,7 @@ class SponsorshipPaymentResource extends Resource
                             ->required(),
 
                         Forms\Components\TextInput::make('amount_dzd')
-                            ->label('المبلغ المسدد (د.ج)')
+                            ->label('المبلغ المسدد (دج)')
                             ->numeric()
                             ->required()
                             ->default(5000),
@@ -140,6 +140,7 @@ class SponsorshipPaymentResource extends Resource
 
                 Tables\Columns\TextColumn::make('formatted_amount')
                     ->label('المبلغ المسدد')
+                    ->extraAttributes(['dir' => 'ltr', 'class' => 'montant-ltr'])
                     ->sortable(['amount'])
                     ->weight('bold'),
 
@@ -198,7 +199,7 @@ class SponsorshipPaymentResource extends Resource
                                 <table style='width: 100%; border-collapse: collapse; margin-top: 20px;' border='1' cellpadding='8'>
                                     <tr><th style='background-color: #f9fafb; text-align: right; width: 30%;'>استلمنا من الكفيل(ة)</th><td><strong>{$sponsorName}</strong></td></tr>
                                     <tr><th style='background-color: #f9fafb; text-align: right;'>لصالح اليتيم المكفول</th><td><strong>{$orphanName}</strong> (رمز العقد: {$record->sponsorship->sponsorship_code})</td></tr>
-                                    <tr><th style='background-color: #f9fafb; text-align: right;'>المبلغ بالأرقام</th><td><span style='font-size:16px; color:#047857;'><strong>{$record->formatted_amount}</strong></span></td></tr>
+                                    <tr><th style='background-color: #f9fafb; text-align: right;'>المبلغ بالأرقام</th><td><span style='font-size:16px; color:#047857;' dir='ltr'><strong>{$record->formatted_amount}</strong></span></td></tr>
                                     <tr><th style='background-color: #f9fafb; text-align: right;'>المبلغ بالحروف</th><td><strong>{$tafqeet}</strong></td></tr>
                                     <tr><th style='background-color: #f9fafb; text-align: right;'>طريقة الدفع والمرجع</th><td>{$record->payment_method} " . ($record->transaction_reference ? "({$record->transaction_reference})" : '') . "</td></tr>
                                     <tr><th style='background-color: #f9fafb; text-align: right;'>ملاحظات</th><td>{$record->notes}</td></tr>

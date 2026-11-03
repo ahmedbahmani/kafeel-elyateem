@@ -51,7 +51,7 @@ class SettingsPage extends Page implements HasForms
             'association_phone' => Setting::get('association_phone', '021 55 44 33'),
             'association_email' => Setting::get('association_email', 'contact@kafil-elyateem.dz'),
             'bank_account' => Setting::get('bank_account', 'CCP: 001234567 Clé 89 - BNA: 002 00012 1234567890 45'),
-            'currency_symbol' => Setting::get('currency_symbol', 'د.ج'),
+            'currency_symbol' => Setting::get('currency_symbol', 'دج'),
             'receipt_header' => Setting::get('receipt_header', 'الجمهورية الجزائرية الديمقراطية الشعبية - ولاية الجزائر'),
             'receipt_footer' => Setting::get('receipt_footer', 'جزاكم الله خيراً وجعلها صدقة مقبولة في ميزان حسناتكم - هاتف الجمعية: 021 55 44 33'),
 
@@ -111,7 +111,7 @@ class SettingsPage extends Page implements HasForms
                                                 ->placeholder('مثال: اعتماد ولائي رقم 2018/142'),
                                             TextInput::make('currency_symbol')
                                                 ->label('رمز العملة')
-                                                ->default('د.ج')
+                                                ->default('دج')
                                                 ->required(),
                                         ]),
                                     ]),

@@ -27,7 +27,7 @@ class LatestDonationsWidget extends BaseWidget
             ->columns([
                 Tables\Columns\TextColumn::make('receipt_number')->label('رقم الوصل'),
                 Tables\Columns\TextColumn::make('donor.name')->label('المتبرع')->default('فاعل خير'),
-                Tables\Columns\TextColumn::make('formatted_amount')->label('المبلغ / القيمة')->weight('bold'),
+                Tables\Columns\TextColumn::make('formatted_amount')->label('المبلغ / القيمة')->extraAttributes(['dir' => 'ltr', 'class' => 'montant-ltr'])->weight('bold'),
                 Tables\Columns\TextColumn::make('purpose_category')->label('وجهة التبرع')->badge(),
                 Tables\Columns\TextColumn::make('donation_date')->label('تاريخ الاستلام')->date('Y-m-d'),
                 Tables\Columns\TextColumn::make('status')->label('الحالة')->badge(),

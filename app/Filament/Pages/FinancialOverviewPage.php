@@ -78,29 +78,29 @@ class FinancialOverviewPage extends Page implements HasForms
                                 <thead>
                                     <tr style='background-color: #047857; color: white;'>
                                         <th style='text-align: right;'>البند المالي</th>
-                                        <th style='text-align: right;'>المبلغ بالدينار الجزائري (د.ج)</th>
+                                        <th style='text-align: right;'>المبلغ بالدينار الجزائري (دج)</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr>
                                         <td><strong>إجمالي التبرعات النقدية والبنكية المستلمة</strong></td>
-                                        <td style='text-align: right; color:#047857;'><strong>{$summary['donations_formatted']}</strong></td>
+                                        <td style='text-align: right; color:#047857;'><span dir='ltr'><strong>{$summary['donations_formatted']}</strong></span></td>
                                     </tr>
                                     <tr>
                                         <td><strong>إجمالي اشتراكات وسداد الكفالات المقبوضة</strong></td>
-                                        <td style='text-align: right; color:#047857;'><strong>{$summary['sponsorship_payments_formatted']}</strong></td>
+                                        <td style='text-align: right; color:#047857;'><span dir='ltr'><strong>{$summary['sponsorship_payments_formatted']}</strong></span></td>
                                     </tr>
                                     <tr style='background-color: #ecfdf5;'>
                                         <td><strong>مجموع المقبوضات المالية الإجمالية</strong></td>
-                                        <td style='text-align: right; font-size:15px; color:#065f46;'><strong>{$summary['total_received_formatted']}</strong></td>
+                                        <td style='text-align: right; font-size:15px; color:#065f46;'><span dir='ltr'><strong>{$summary['total_received_formatted']}</strong></span></td>
                                     </tr>
                                     <tr>
                                         <td><strong>مجموع المصاريف والنفقات الصادرة</strong></td>
-                                        <td style='text-align: right; color:#dc2626;'><strong>{$summary['expenses_formatted']}</strong></td>
+                                        <td style='text-align: right; color:#dc2626;'><span dir='ltr'><strong>{$summary['expenses_formatted']}</strong></span></td>
                                     </tr>
                                     <tr style='background-color: #f8fafc; border-top: 2px solid #0f172a;'>
                                         <td><span style='font-size:16px;'><strong>الرصيد المالي المتاح الفعلي (Net Funds)</strong></span></td>
-                                        <td style='text-align: right; font-size:16px; color:#047857;'><strong>{$summary['net_balance_formatted']}</strong></td>
+                                        <td style='text-align: right; font-size:16px; color:#047857;'><span dir='ltr'><strong>{$summary['net_balance_formatted']}</strong></span></td>
                                     </tr>
                                 </tbody>
                             </table>

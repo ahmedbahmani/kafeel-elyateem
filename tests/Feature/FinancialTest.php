@@ -33,7 +33,7 @@ class FinancialTest extends TestCase
 
         $formatted = Currency::formatCentimes($centimes);
         $this->assertStringContainsString('12 500,50', $formatted);
-        $this->assertStringContainsString('د.ج', $formatted);
+        $this->assertStringContainsString('دج', $formatted);
     }
 
     /**

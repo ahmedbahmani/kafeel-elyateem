@@ -50,7 +50,7 @@ Ce guide explique les opérations quotidiennes de l'application dans un langage 
 2. Sélectionnez le donateur ou créez-en un nouveau dans **سجل المتبرعين (Donateurs)**. Si le donateur souhaite rester anonyme, cochez **فاعل خير (Anonyme)**.
 3. Remplissez les détails :
    - **نوع التبرع** : نقدي (Espèces), تحويل بنكي (Virement), صك بريدي (Chèque CCP), ou عيني (En nature).
-   - **المبلغ بالدينار الجزائري** (ex. : `25000` د.ج).
+   - **المبلغ بالدينار الجزائري** (ex. : دج `25000,00`).
    - **تخصيص الصندوق** : عام (Fonds général non restreint) ou مقيد لغرض محدد (Fonds affecté : قفة رمضان، كسوة العيد، علاج، إلخ).
 4. Cliquez sur **إنشاء**. Un numéro séquentiel unique est attribué automatiquement (ex. : `REC-DON-2026-0001`).
 5. Cliquez sur **طباعة سند القبض (Imprimer le reçu)** : le document officiel PDF est immédiatement généré avec :
@@ -64,7 +64,7 @@ Ce guide explique les opérations quotidiennes de l'application dans un langage 
 2. Rendez-vous dans **عقود واتفاقيات الكفالة (Contrats de parrainage)** puis cliquez sur **إنشاء اتفاقية كفالة**.
 3. Liez le parrain à l'orphelin sélectionné.
 4. Définissez l'engagement :
-   - **مبلغ الالتزام بالدينار** (ex. : `6000` د.ج شهرياً).
+   - **مبلغ الالتزام بالدينار** (ex. : دج `6000,00` شهرياً).
    - **دورية السداد** : شهري (Mensuel), فصلي (Trimestriel), ou سنوي (Annuel).
    - **تاريخ بداية الكفالة**.
 5. Cliquez sur **إنشاء**. Vous pouvez imprimer la convention officielle via **طباعة اتفاقية الكفالة (PDF)**.

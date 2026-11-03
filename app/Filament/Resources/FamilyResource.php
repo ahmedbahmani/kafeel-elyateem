@@ -94,7 +94,7 @@ class FamilyResource extends Resource
                             ->default('rented'),
 
                         Forms\Components\TextInput::make('monthly_rent_dzd')
-                            ->label('مبلغ الإيجار الشهري (د.ج)')
+                            ->label('مبلغ الإيجار الشهري (دج)')
                             ->numeric()
                             ->default(0),
 
