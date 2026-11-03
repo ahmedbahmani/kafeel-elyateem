@@ -6,6 +6,7 @@ use App\Filament\Resources\DonationResource\Pages;
 use App\Helpers\Currency;
 use App\Models\Donation;
 use App\Models\Donor;
+use App\Models\Setting;
 use App\Services\PdfService;
 use App\Services\ReferenceNumberService;
 use Filament\Forms;
@@ -30,6 +31,11 @@ class DonationResource extends Resource
     protected static ?string $navigationGroup = 'إدارة المداخيل والتبرعات';
 
     protected static ?int $navigationSort = 2;
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return Setting::isMenuEnabled('donations', 'donations');
+    }
 
     public static function form(Form $form): Form
     {

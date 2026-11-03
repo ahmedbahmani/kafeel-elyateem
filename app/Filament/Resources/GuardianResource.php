@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\GuardianResource\Pages;
 use App\Models\Guardian;
+use App\Models\Setting;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -25,6 +26,11 @@ class GuardianResource extends Resource
     protected static ?string $navigationGroup = 'شؤون المستفيدين والعائلات';
 
     protected static ?int $navigationSort = 2;
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return Setting::isMenuEnabled('guardians', 'beneficiaries');
+    }
 
     public static function form(Form $form): Form
     {

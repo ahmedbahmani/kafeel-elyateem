@@ -8,6 +8,7 @@ use App\Models\Donation;
 use App\Models\Expense;
 use App\Models\Family;
 use App\Models\Orphan;
+use App\Models\Setting;
 use App\Models\Sponsor;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -32,6 +33,11 @@ class DocumentResource extends Resource
     protected static ?string $navigationGroup = 'إدارة الوثائق والأرشيف';
 
     protected static ?int $navigationSort = 1;
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return Setting::isMenuEnabled('documents', 'documents');
+    }
 
     public static function form(Form $form): Form
     {

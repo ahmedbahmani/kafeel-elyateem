@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\SponsorshipPaymentResource\Pages;
 use App\Helpers\Currency;
+use App\Models\Setting;
 use App\Models\Sponsorship;
 use App\Models\SponsorshipPayment;
 use App\Services\PdfService;
@@ -31,6 +32,11 @@ class SponsorshipPaymentResource extends Resource
     protected static ?string $navigationGroup = 'إدارة الكفلاء والكفالات';
 
     protected static ?int $navigationSort = 3;
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return Setting::isMenuEnabled('sponsorship_payments', 'sponsorships');
+    }
 
     public static function form(Form $form): Form
     {

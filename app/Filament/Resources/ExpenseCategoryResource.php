@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\ExpenseCategoryResource\Pages;
 use App\Models\ExpenseCategory;
+use App\Models\Setting;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -25,6 +26,11 @@ class ExpenseCategoryResource extends Resource
     protected static ?string $navigationGroup = 'إدارة النفقات والمصاريف';
 
     protected static ?int $navigationSort = 1;
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return Setting::isMenuEnabled('expense_categories', 'expenses');
+    }
 
     public static function form(Form $form): Form
     {

@@ -3,6 +3,7 @@
 namespace App\Filament\Widgets;
 
 use App\Models\Orphan;
+use App\Models\Setting;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget as BaseWidget;
@@ -12,6 +13,11 @@ class LatestOrphansWidget extends BaseWidget
     protected static ?int $sort = 2;
 
     protected int | string | array $columnSpan = 'full';
+
+    public static function canView(): bool
+    {
+        return Setting::isMenuEnabled('orphans', 'beneficiaries');
+    }
 
     public function table(Table $table): Table
     {

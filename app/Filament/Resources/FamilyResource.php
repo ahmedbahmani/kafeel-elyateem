@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\FamilyResource\Pages;
 use App\Models\Family;
+use App\Models\Setting;
 use App\Services\PdfService;
 use App\Services\ReferenceNumberService;
 use Filament\Forms;
@@ -28,6 +29,11 @@ class FamilyResource extends Resource
     protected static ?string $navigationGroup = 'شؤون المستفيدين والعائلات';
 
     protected static ?int $navigationSort = 1;
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return Setting::isMenuEnabled('families', 'beneficiaries');
+    }
 
     public static function form(Form $form): Form
     {

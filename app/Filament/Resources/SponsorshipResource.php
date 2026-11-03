@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\SponsorshipResource\Pages;
 use App\Models\Orphan;
+use App\Models\Setting;
 use App\Models\Sponsor;
 use App\Models\Sponsorship;
 use App\Services\PdfService;
@@ -30,6 +31,11 @@ class SponsorshipResource extends Resource
     protected static ?string $navigationGroup = 'إدارة الكفلاء والكفالات';
 
     protected static ?int $navigationSort = 2;
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return Setting::isMenuEnabled('sponsorships', 'sponsorships');
+    }
 
     public static function form(Form $form): Form
     {

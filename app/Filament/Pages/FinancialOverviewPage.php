@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Helpers\Currency;
+use App\Models\Setting;
 use App\Services\FinancialService;
 use App\Services\PdfService;
 use Carbon\Carbon;
@@ -26,6 +27,11 @@ class FinancialOverviewPage extends Page implements HasForms
     protected static ?string $navigationGroup = 'التقارير والمتابعة العامة';
 
     protected static ?int $navigationSort = 1;
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return Setting::isMenuEnabled('financial_overview', 'reports');
+    }
 
     protected static string $view = 'filament.pages.financial-overview-page';
 

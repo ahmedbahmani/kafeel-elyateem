@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Models\BackupLog;
+use App\Models\Setting;
 use App\Services\BackupService;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
@@ -19,6 +20,11 @@ class BackupPage extends Page
     protected static ?string $navigationGroup = 'الأمان والنسخ الاحتياطي';
 
     protected static ?int $navigationSort = 2;
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return Setting::isMenuEnabled('backups', 'security');
+    }
 
     protected static string $view = 'filament.pages.backup-page';
 

@@ -8,6 +8,7 @@ use App\Models\Expense;
 use App\Models\ExpenseCategory;
 use App\Models\Family;
 use App\Models\Orphan;
+use App\Models\Setting;
 use App\Services\PdfService;
 use App\Services\ReferenceNumberService;
 use Filament\Forms;
@@ -32,6 +33,11 @@ class ExpenseResource extends Resource
     protected static ?string $navigationGroup = 'إدارة النفقات والمصاريف';
 
     protected static ?int $navigationSort = 2;
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return Setting::isMenuEnabled('expenses', 'expenses');
+    }
 
     public static function form(Form $form): Form
     {

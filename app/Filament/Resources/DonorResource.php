@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\DonorResource\Pages;
 use App\Models\Donor;
+use App\Models\Setting;
 use App\Services\ReferenceNumberService;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -26,6 +27,11 @@ class DonorResource extends Resource
     protected static ?string $navigationGroup = 'إدارة المداخيل والتبرعات';
 
     protected static ?int $navigationSort = 1;
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return Setting::isMenuEnabled('donors', 'donations');
+    }
 
     public static function form(Form $form): Form
     {
