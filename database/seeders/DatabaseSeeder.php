@@ -415,8 +415,9 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // 11. General & In-Kind Donations (25+ Donations from Jan to Oct 2026)
-        $donationsList = [
+        // 11. General & In-Kind Donations (Optional demo data)
+        if (env('SEED_DEMO_TRANSACTIONS', false)) {
+            $donationsList = [
             // [DonorCode, Type, AmountDZD, InKindDesc, InKindQty, InKindUnit, InKindValue, FundType, Category, Date, Method, BankRef, Notes]
             ['DNR-2026-0001', 'cash', 50000, null, null, null, 0, 'unrestricted', 'عام', '2026-01-15', 'نقداً', null, 'تبرع عام لدعم أنشطة الجمعية'],
             ['DNR-2026-0006', 'cash', 120000, null, null, null, 0, 'unrestricted', 'زكاة المال', '2026-01-28', 'تحويل بنكي', 'VIR-BNA-99120', 'دفعة من زكاة المال السنوية'],
@@ -505,24 +506,25 @@ class DatabaseSeeder extends Seeder
             $orph = !empty($el[6]) ? $orphans[$el[6]] : null;
             $fam = !empty($el[7]) ? $families[$el[7]] : null;
 
-            Expense::firstOrCreate(
-                ['expense_code' => $code],
-                [
-                    'category_id' => $cat->id,
-                    'voucher_or_invoice_ref' => $el[1],
-                    'payee_name' => $el[2],
-                    'amount' => Currency::toCentimes($el[3]),
-                    'payment_method' => $el[4],
-                    'expense_date' => $el[5],
-                    'orphan_id' => $orph ? $orph->id : null,
-                    'family_id' => $fam ? $fam->id : null,
-                    'status' => 'confirmed',
-                    'approved_by' => $admin->id,
-                    'recorded_by' => $admin->id,
-                    'notes' => $el[8],
-                ]
-            );
-            $expIndex++;
+                Expense::firstOrCreate(
+                    ['expense_code' => $code],
+                    [
+                        'category_id' => $cat->id,
+                        'voucher_or_invoice_ref' => $el[1],
+                        'payee_name' => $el[2],
+                        'amount' => Currency::toCentimes($el[3]),
+                        'payment_method' => $el[4],
+                        'expense_date' => $el[5],
+                        'orphan_id' => $orph ? $orph->id : null,
+                        'family_id' => $fam ? $fam->id : null,
+                        'status' => 'confirmed',
+                        'approved_by' => $admin->id,
+                        'recorded_by' => $admin->id,
+                        'notes' => $el[8],
+                    ]
+                );
+                $expIndex++;
+            }
         }
     }
 }
